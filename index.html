@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+</head>
+<body>
+    <h1>RELAX</h1>
+    <div class="container" id="container">
+        <div class="circle"></div>
+        <p id="text"></p>
+        <div class="pointer-container">
+            <span class="pointer"></span>
+        </div>
+        <div class="gradient-circle"></div>
+    </div>
+
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body{
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow: hidden;
+            letter-spacing: 3px;
+            font-weight: bold;
+            font-size: 25px;
+            background: #427764;
+            font-family: 'patrick Hand', cursive;
+            
+        }
+
+        h1 {
+            font-size: 35px;
+        }
+
+        .container{
+            width: 300px;
+            height: 300px;
+            margin: auto;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transform: scale(1);
+
+        }
+        .circle{
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            position: absolute;
+            z-index: -1;
+            border-radius: 50%;
+            background-color: #06262e;
+
+        }
+
+        .gradient-circle{
+            width: 320px;
+            height: 320px;
+            top: -10px;
+            left: -10px;
+            position: absolute;
+            z-index: -2;
+            border-radius: 50%;
+            background: conic-gradient(
+                #b2e6e7 0%,
+                #8ccecf 10%,
+                #62a9aa 20%,
+                #408586 30%,
+                #244e4e 40%,
+                #244e4e 50%,
+                #408586 60%,
+                #62a9aa 70%,
+                #8ccecf 80%,
+                #b2e6e7 90%,
+                #e0f7f8 100%
+            );
+        }
+        .pointer {
+            width: 20px;
+            height: 20px;
+            display: block;
+            border-radius: 50%;
+            background-color: #b2e6e4
+           
+        }
+
+        .pointer-container {
+            width: 20px;
+            height: 150px;
+            top: -40px;
+            left: 140px;
+            position: absolute;
+            transform-origin: bottom center;
+            animation: rotate 7s linear forwards infinite;
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .container.grow {
+            animation: grow 4s linear forwards;
+        }
+
+        @keyframes grow {
+            from {
+                transform: scale(1);
+            }
+            to {
+                transform: scale(1.6);
+            }
+        }
+        .container.shrink {
+            animation: shrink 3s linear forwards;
+        }
+        @keyframes identifier{
+
+        }
+
+        
+
+    </style>
+    <script>
+        const container = document.querySelector(".container");
+        const text = document.querySelector("#text");
+
+        const timeTotal = 7000;
+        const breatheTime = (timeTotal / 5) * 2;
+        const holdTime = timeTotal / 5;
+
+        breatheAnimation();
+
+        function breatheAnimation() {
+            text.innerHTML = "Breathe In";
+            container.className = "container grow";
+    
+        }
+        setTimeout (() => {
+            text.innerText = "Hold";
+
+            setTimeout (() => {
+                text.innerText = "Breathe out";
+                container.className = "container shrink";
+            }, holdTime)
+        }, breatheTime);
+        
+    
+    </script>
+
+    
+</body>
+</html>
